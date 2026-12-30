@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Shruti Alone — CSE-AIML student at LNCTE building in AI/ML, Generative AI, prompt engineering and data analytics.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='24' font-weight='700' fill='white' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E">
+<title>Shruti Alone — AI/ML Portfolio</title>
+<style>
+:root{
+  --bg:#f7f8fc; --surface:#ffffff; --surface2:#eef0f7; --ink:#14172b; --muted:#5b6079;
+  --line:#e2e4f0; --accent:#4f46e5; --accent-ink:#ffffff; --accent-soft:#eceaff;
+  --teal:#0f766e; --teal-soft:#e0f2ef; --amber:#b45309; --amber-soft:#fdf0dd;
+  --shadow:0 18px 45px -18px rgba(30,32,80,.25);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d0f1d; --surface:#161a2e; --surface2:#1d2138; --ink:#eef0fb; --muted:#a3a8c4;
+    --line:#2a2f4d; --accent:#818cf8; --accent-ink:#12142a; --accent-soft:#262b52;
+    --teal:#2dd4bf; --teal-soft:#123b38; --amber:#fbbf24; --amber-soft:#3d2f10;
+    --shadow:0 18px 45px -18px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+
+/* ---------- Nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;gap:18px;min-height:62px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.brand .mark{
+  width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:var(--accent);color:var(--accent-ink);font-size:.95rem;font-weight:800;letter-spacing:.02em;
+}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;line-height:1.2}
+.nav-links{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav-links a{
+  text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:600;
+  padding:9px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface2)}
+.nav-links a.cta{background:var(--accent);color:var(--accent-ink);padding:9px 16px}
+.nav-links a.cta:hover{filter:brightness(1.08);background:var(--accent)}
+@media(max-width:760px){.nav-links a:not(.cta){display:none}.brand small{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{padding:64px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:34px}.hero{padding-top:42px}}
+.avail{
+  display:inline-flex;align-items:center;gap:8px;font-size:.83rem;font-weight:600;
+  color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:6px 14px;margin-bottom:20px;
+}
+.avail .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+h1{font-size:clamp(2.5rem,6vw,4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+h1 .accent{color:var(--accent)}
+.headline{font-size:clamp(1.02rem,2.4vw,1.22rem);color:var(--muted);margin:0 0 8px;font-weight:600;line-height:1.5}
+.hero-sub{color:var(--muted);max-width:56ch;margin:14px 0 28px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:.95rem;
+  padding:13px 22px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface);
+  min-height:48px;transition:transform .15s ease,border-color .15s ease,filter .15s ease;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn svg{width:18px;height:18px;flex:none}
+
+.profile-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;
+  padding:30px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.profile-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:6px;
+  background:linear-gradient(90deg,var(--accent),var(--teal));
+}
+.avatar{
+  width:104px;height:104px;border-radius:28px;display:grid;place-items:center;margin-bottom:18px;
+  background:linear-gradient(135deg,var(--accent),var(--teal));color:#fff;
+  font-size:2.4rem;font-weight:800;letter-spacing:.02em;
+}
+.profile-card h2{margin:0;font-size:1.45rem;letter-spacing:-.02em}
+.profile-card .role{color:var(--muted);font-size:.93rem;margin:3px 0 20px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.facts li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:.92rem}
+.facts li span:first-child{color:var(--muted)}
+.facts li span:last-child{font-weight:700;text-align:right}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 8px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;text-align:center}
+.stat b{display:block;font-size:1.7rem;letter-spacing:-.02em;line-height:1.1}
+.stat b em{font-style:normal;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.84rem;font-weight:600}
+
+/* ---------- Sections ---------- */
+section{padding:58px 0 6px;scroll-margin-top:76px}
+.sec-head{margin-bottom:28px}
+.sec-head .kicker{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.025em;margin:0;line-height:1.15}
+.sec-head p{color:var(--muted);margin:10px 0 0;max-width:62ch}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.card p{margin:0 0 14px;color:var(--muted)}
+.card p:last-child{margin-bottom:0}
+.card p strong{color:var(--ink)}
+.focus-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.focus-list li{display:flex;gap:13px;align-items:flex-start}
+.focus-list .ic{
+  width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);
+}
+.focus-list .ic svg{width:20px;height:20px}
+.focus-list b{display:block;line-height:1.35}
+.focus-list span{color:var(--muted);font-size:.9rem}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.proj-grid{grid-template-columns:1fr}}
+.proj{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease;
+}
+.proj:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.proj-visual{height:168px;position:relative;display:grid;place-items:center;overflow:hidden}
+.proj-visual.food{background:linear-gradient(135deg,#0f766e,#134e4a)}
+.proj-visual.art{background:linear-gradient(135deg,#4f46e5,#7c3aed)}
+.proj-visual svg{width:210px;height:130px;opacity:.95}
+.proj-visual .live-badge{
+  position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:7px;
+  background:rgba(10,12,26,.55);color:#fff;font-size:.76rem;font-weight:700;
+  padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px);
+}
+.live-badge .dot{width:7px;height:7px;border-radius:50%;background:#4ade80}
+.proj-body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.proj-body h3{margin:0 0 4px;font-size:1.4rem;letter-spacing:-.02em}
+.proj-tag{color:var(--accent);font-weight:700;font-size:.88rem;margin:0 0 12px}
+.proj-body>p{color:var(--muted);margin:0 0 18px;font-size:.96rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{
+  font-size:.8rem;font-weight:600;background:var(--surface2);color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;
+}
+.proj-actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.proj-actions .btn{padding:11px 18px;font-size:.9rem;min-height:44px}
+
+/* skills */
+.skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.skill-groups{grid-template-columns:1fr}}
+.skill-group h3{margin:0 0 4px;font-size:1.05rem}
+.skill-group .sub{color:var(--muted);font-size:.88rem;margin:0 0 18px}
+.skill-group .chips{margin:0}
+.skill-group .chip{font-size:.88rem;padding:8px 15px;background:var(--accent-soft);border-color:transparent;font-weight:700}
+.learning{
+  margin-top:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;
+  background:var(--amber-soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;
+}
+.learning .ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--surface);color:var(--amber)}
+.learning .ic svg{width:23px;height:23px}
+.learning b{font-size:1.05rem}
+.learning p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+
+/* certificates */
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.cert-grid{grid-template-columns:1fr}}
+.cert{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;display:flex;gap:16px;align-items:flex-start;
+}
+.cert .ic{
+  width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;
+  background:var(--teal-soft);color:var(--teal);
+}
+.cert .ic svg{width:23px;height:23px}
+.cert h3{margin:0;font-size:1rem;line-height:1.4}
+.cert p{margin:3px 0 0;color:var(--muted);font-size:.88rem}
+.cert .date{margin-left:auto;flex:none;font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap;padding-top:3px}
+.cert .gold{
+  display:inline-block;margin-top:7px;font-size:.76rem;font-weight:800;color:var(--amber);
+  background:var(--amber-soft);border-radius:999px;padding:3px 11px;
+}
+
+/* education */
+.edu{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.edu .ic{width:58px;height:58px;flex:none;border-radius:17px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.edu .ic svg{width:29px;height:29px}
+.edu h3{margin:0;font-size:1.25rem;letter-spacing:-.015em}
+.edu p{margin:4px 0 0;color:var(--muted)}
+.edu .meta{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.edu .meta span{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:9px 15px;font-weight:700;font-size:.9rem}
+
+/* contact / footer */
+.contact{
+  margin:64px 0 0;background:var(--ink);color:var(--bg);border-radius:26px;
+  padding:48px 40px;text-align:center;
+}
+@media(prefers-color-scheme:dark){.contact{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}}
+.contact h2{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.025em;margin:0 0 10px}
+.contact p{opacity:.78;margin:0 auto 28px;max-width:52ch}
+.contact .btn-row{justify-content:center}
+.contact .btn{background:transparent;border-color:color-mix(in srgb,currentColor 35%,transparent);color:inherit}
+.contact .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+footer{padding:30px 0 44px;text-align:center;color:var(--muted);font-size:.88rem}
+footer a{font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+.reveal{opacity:1;transform:none}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span class="mark">SA</span>
+      <span>Shruti Alone<small>AI/ML Portfolio</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#education">Education</a>
+      <a class="cta" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="avail"><span class="dot"></span> Based in Bhopal, Madhya Pradesh</span>
+        <h1>Hi, I’m <span class="accent">Shruti Alone</span></h1>
+        <p class="headline">CSE-AIML Student at LNCTE | AI/ML • Generative AI • Prompt Engineering • Data Analytics</p>
+        <p class="hero-sub">I build and deploy real AI projects — from a multimodal food intelligence agent powered by the Gemini API to neural style transfer with PyTorch — and keep sharpening my skills through certifications and hands-on practice.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="#projects">
+            View Projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/shruti-alone-730761446" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="https://github.com/Shruti-206" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9-3 3 3 3M15 9l3 3-3 3"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="avatar" aria-hidden="true">SA</div>
+        <h2>Shruti Alone</h2>
+        <p class="role">B.Tech CSE (AI &amp; ML) student, LNCTE</p>
+        <ul class="facts">
+          <li><span>College</span><span>LNCTE, Bhopal</span></li>
+          <li><span>Batch</span><span>2024 – 2028</span></li>
+          <li><span>CGPA</span><span>7.3</span></li>
+          <li><span>Focus</span><span>AI/ML &amp; GenAI</span></li>
+          <li><span>Currently learning</span><span>DSA with Python</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>2</b><span>Live deployed projects</span></div>
+      <div class="stat"><b>7</b><span>Certificates &amp; honors</span></div>
+      <div class="stat"><b>91<em>%</em></b><span>Nasscom Prompt Eng. (Gold)</span></div>
+      <div class="stat"><b>2028</b><span>B.Tech graduating batch</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about" class="reveal">
+    <div class="sec-head">
+      <p class="kicker">About</p>
+      <h2>Building in AI, one deployed project at a time</h2>
+    </div>
+    <div class="about-grid">
+      <div class="card">
+        <p>I’m a <strong>B.Tech AIML student at LNCTE, LNCT Group of Colleges, Bhopal</strong>, building my profile in <strong>AI/ML, Generative AI, prompt engineering and data analytics</strong>.</p>
+        <p>Instead of only studying theory, I ship working products: both of my projects are <strong>live on the internet</strong> with public demos and open GitHub repositories, and I back them up with certifications from Kaggle, Nasscom, Tata, IBM and Adobe.</p>
+        <p>Right now I’m also strengthening my problem-solving fundamentals by learning <strong>Data Structures &amp; Algorithms with Python</strong>.</p>
+      </div>
+      <div class="card">
+        <ul class="focus-list">
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c2.5.5 4 2.7 4 5.2 0 1-.3 2-.8 2.8.5.8.8 1.7.8 2.7A4.5 4.5 0 0 1 15.5 21h-7A4.5 4.5 0 0 1 4 16.7c0-1 .3-1.9.8-2.7C4.3 13.2 4 12.2 4 11.2 4 8.7 5.5 6.5 8 6a4 4 0 0 1 4-4z"/><path d="M12 2v20"/></svg></span>
+            <div><b>Generative AI</b><span>LLM-powered apps with the Google Gemini API</span></div>
+          </li>
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.2 7.2 9.8 10M7.2 16.8 9.8 14M14.2 10l2.6-2.8M14.2 14l2.6 2.8"/></svg></span>
+            <div><b>Machine Learning</b><span>Models and deep learning with PyTorch &amp; Scikit-Learn</span></div>
+          </li>
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+            <div><b>Data Analytics</b><span>Turning data into insight with Python &amp; Pandas</span></div>
+          </li>
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+            <div><b>Prompt Engineering</b><span>Nasscom certified, Gold category — 91%</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="sec-head">
+      <p class="kicker">Projects</p>
+      <h2>Live projects you can try right now</h2>
+      <p>Both projects are deployed and publicly accessible — click through to the live demo or explore the source code on GitHub.</p>
+    </div>
+    <div class="proj-grid">
+
+      <article class="proj">
+        <div class="proj-visual food" aria-hidden="true">
+          <svg viewBox="0 0 210 130" fill="none" stroke="#a7f3d0" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="105" cy="65" r="42" stroke="#ecfdf5"/>
+            <circle cx="105" cy="65" r="27" stroke-dasharray="5 7"/>
+            <path d="M30 35v60M24 35v14a6 6 0 0 0 12 0V35M180 35c-7 10-7 22 0 28v32"/>
+            <path d="M92 52c6-7 20-7 26 0M88 74c9 8 25 8 34 0" stroke="#6ee7b7"/>
+            <circle cx="105" cy="63" r="4" fill="#a7f3d0" stroke="none"/>
+          </svg>
+          <span class="live-badge"><span class="dot"></span>Live</span>
+        </div>
+        <div class="proj-body">
+          <h3>Food Verse AI</h3>
+          <p class="proj-tag">Multimodal Food Intelligence Agent</p>
+          <p>An AI-powered food intelligence platform built with React and the Google Gemini API — analysing dishes and nutrition through a modern full-stack web app with a Node.js / Express backend.</p>
+          <div class="chips">
+            <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span>
+            <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Gemini API</span>
+          </div>
+          <div class="proj-actions">
+            <a class="btn primary" href="https://food-verse-ai-kpdh.onrender.com" target="_blank" rel="noopener">Live Demo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="btn" href="https://github.com/Shruti-206/food-verse-ai-project" target="_blank" rel="noopener">GitHub Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-visual art" aria-hidden="true">
+          <svg viewBox="0 0 210 130" fill="none" stroke="#c7d2fe" stroke-width="2.5" stroke-linecap="round">
+            <rect x="55" y="18" width="100" height="94" rx="10" stroke="#eef2ff"/>
+            <circle cx="85" cy="48" r="10" stroke="#a5b4fc"/>
+            <path d="M58 100l30-34 22 24 16-16 26 26" stroke="#ddd6fe"/>
+            <path d="M30 40c10 6 10 16 0 22M180 68c-10 6-10 16 0 22" stroke="#a5b4fc"/>
+            <path d="M105 6v8M40 108l6 6M170 108l-6 6" stroke="#c4b5fd"/>
+          </svg>
+          <span class="live-badge"><span class="dot"></span>Live</span>
+        </div>
+        <div class="proj-body">
+          <h3>AI Artify</h3>
+          <p class="proj-tag">Neural Style Transfer with AdaIN</p>
+          <p>A deep-learning web app that restyles photos in the look of famous artwork using Adaptive Instance Normalization — with login/signup, an alpha style-strength control, and saved artwork history.</p>
+          <div class="chips">
+            <span class="chip">Flask</span><span class="chip">PyTorch</span><span class="chip">AdaIN</span>
+            <span class="chip">SQLite</span><span class="chip">Python</span>
+          </div>
+          <div class="proj-actions">
+            <a class="btn primary" href="https://shruti206.pythonanywhere.com" target="_blank" rel="noopener">Live Demo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="btn" href="https://github.com/Shruti-206/AI_Artify" target="_blank" rel="noopener">GitHub Code</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="sec-head">
+      <p class="kicker">Skills</p>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="card skill-group">
+        <h3>AI &amp; Machine Learning</h3>
+        <p class="sub">Models, GenAI and intelligent features</p>
+        <div class="chips">
+          <span class="chip">Machine Learning</span><span class="chip">Generative AI</span>
+          <span class="chip">Prompt Engineering</span><span class="chip">PyTorch</span>
+          <span class="chip">Scikit-Learn</span><span class="chip">Gemini API</span>
+        </div>
+      </div>
+      <div class="card skill-group">
+        <h3>Programming &amp; Web</h3>
+        <p class="sub">Building and deploying full-stack apps</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">Flask</span>
+          <span class="chip">React</span><span class="chip">Node.js</span>
+        </div>
+      </div>
+      <div class="card skill-group">
+        <h3>Data</h3>
+        <p class="sub">Analysis and insight from datasets</p>
+        <div class="chips">
+          <span class="chip">Data Analytics</span><span class="chip">Pandas</span>
+        </div>
+      </div>
+    </div>
+    <div class="learning">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+      <div>
+        <b>Currently learning: DSA with Python</b>
+        <p>Building strong problem-solving foundations — arrays, complexity analysis and beyond, one topic at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates" class="reveal">
+    <div class="sec-head">
+      <p class="kicker">Certificates</p>
+      <h2>Certifications &amp; honors</h2>
+      <p>Verified learning across machine learning, generative AI, prompt engineering and data analytics.</p>
+    </div>
+    <div class="cert-grid" id="certGrid"></div>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="sec-head">
+      <p class="kicker">Education</p>
+      <h2>Academic background</h2>
+    </div>
+    <div class="card edu">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
+      <div>
+        <h3>B.Tech in Computer Science (AI &amp; ML)</h3>
+        <p>LNCTE, LNCT Group of Colleges, Bhopal, Madhya Pradesh</p>
+      </div>
+      <div class="meta">
+        <span>2024 – 2028</span>
+        <span>CGPA 7.3</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact reveal" id="contact">
+    <h2>Let’s connect</h2>
+    <p>Interested in AI/ML, Generative AI or data analytics — or just want to talk about my projects? Reach out on LinkedIn or by email.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="mailto:aloneshruti8@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        aloneshruti8@gmail.com
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/shruti-alone-730761446" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Shruti-206" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn" id="copyEmail" type="button">Copy email</button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Shruti Alone · Bhopal, Madhya Pradesh ·
+    <a href="https://www.linkedin.com/in/shruti-alone-730761446" target="_blank" rel="noopener">LinkedIn</a> ·
+    <a href="https://github.com/Shruti-206" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<script>
+var certs = [
+  {title:"Prompt Engineering and ChatGPT", issuer:"Nasscom FutureSkills Prime", date:"Sep 2026", badge:"Gold category · 91%"},
+  {title:"Intro to Machine Learning", issuer:"Kaggle Learn", date:"Dec 2026"},
+  {title:"GenAI Powered Data Analytics Job Simulation", issuer:"Tata · Forage", date:"Dec 2025"},
+  {title:"Exploring Artificial Intelligence", issuer:"IBM SkillsBuild", date:"Mar 2026"},
+  {title:"Making Accessible Designs", issuer:"Adobe · Skill For All", date:"Dec 2026"},
+  {title:"Prime AI/ML Course", issuer:"Apna College", date:"Prime Batch"},
+  {title:"Research Conclave 2025 — Finalist", issuer:"LNCTE", date:"2025", badge:"Honor"}
+];
+var awardSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/><path d="m9.5 9 2 2 3.5-3.5"/></svg>';
+var grid = document.getElementById('certGrid');
+certs.forEach(function(c){
+  var el = document.createElement('article');
+  el.className = 'cert';
+  el.innerHTML =
+    '<span class="ic">' + awardSvg + '</span>' +
+    '<div><h3></h3><p></p>' + (c.badge ? '<span class="gold"></span>' : '') + '</div>' +
+    '<span class="date"></span>';
+  el.querySelector('h3').textContent = c.title;
+  el.querySelector('p').textContent = c.issuer;
+  el.querySelector('.date').textContent = c.date;
+  if (c.badge) el.querySelector('.gold').textContent = c.badge;
+  grid.appendChild(el);
+});
+
+/* Copy email */
+var copyBtn = document.getElementById('copyEmail');
+copyBtn.addEventListener('click', function(){
+  var email = 'aloneshruti8@gmail.com';
+  function done(){ copyBtn.textContent = 'Copied ✓'; setTimeout(function(){ copyBtn.textContent = 'Copy email'; }, 2000); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(done, function(){ copyBtn.textContent = email; });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = email; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e){ copyBtn.textContent = email; }
+    document.body.removeChild(ta);
+  }
+});
+
+/* Reveal on scroll */
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+</body>
+</html>
